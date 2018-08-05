@@ -137,7 +137,7 @@ $this->validator->make($_POST, [
 ]);
 ```
 ### Error messages
-You can get the list of errors by calling the `getMessage()` method of the validator instance right after you call the ``fail()` method.  
+You can get the list of errors by calling the `getMessage()` method of the validator instance right after you call the `fail()` method.  
 ```php
 <?php
 $this->validator->make($_POST, [
