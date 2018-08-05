@@ -9,12 +9,12 @@
 `integer`  
 `array`  
 `confirmed`  
-`min`  
-`max`  
+`min:value`  
+`max:value`  
 `string`  
 `number`  
 `nullable`  
-`required_with_all`  
+`required_with_all:input1,input2,...`  
 `strong_password`  
 
 ***
