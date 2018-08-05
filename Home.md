@@ -136,3 +136,21 @@ $this->validator->make($_POST, [
     'password' => 'strong_password',
 ]);
 ```
+### Error messages
+You can get the list of errors by calling the `getMessage()` method of the validator instance right after you call the ``fail()` method.  
+```php
+<?php
+$this->validator->make($_POST, [
+   'firstname'  => 'required|min:10|max:30',
+   'email'      => 'required|email',
+]);
+
+// check
+if ( $this->validator->fails() ) {
+    echo "Opps!, missing required field.";
+
+    // print error messages from validator
+    $errors = $this->validator->getMessage();
+    print_r($errors);
+}
+```
