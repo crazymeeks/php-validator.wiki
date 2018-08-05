@@ -97,7 +97,8 @@ $this->validator->make($_POST, [
 
 **required_with_all:foo,bar,... validation**  
 The `required_with_all` validation works pretty much the same with Laravel's `required_with_all`. In Laravel documentation, it states: The field under validation must be present and not empty only if all of the other specified fields are present.  
-Let's take a look at our example.
+
+In our example below, the `field1` and `field2` will be required if and on if the `checkbox1` and `checkbox2` are checked.
 ```php
 <?php
 $_POST = [
@@ -112,3 +113,10 @@ $this->validator->make($_POST, [
     'field1' => 'required_with_all:checkbox1,checkbox2',
     'field2' => 'required_with_all:checkbox1,checkbox2',
 ]);
+```
+**strong_password validation**  
+In order to pass the validation under strong_password, your input must satisfy the following:  
+Password must contain atleast:
+<ul>
+<li> one(1) uppercase</li> lowercase, number, special characters and at least 8 characters
+</ul>
