@@ -73,7 +73,7 @@ $this->validator->make($_POST, [
 
 This works also on mime types like images, pdf files, etc.  
 
-**image & mime type validation**  
+**image & mimes:jpeg,jpg,... type validation**  
 ```php
 <?php
 // Mime
@@ -96,4 +96,19 @@ $this->validator->make($_POST, [
 ```
 
 **required_with_all:foo,bar,... validation**  
-The `required_with_all` validation works pretty much the same with Laravel's `required_with_all`. In Laravel documentation, it states: The field under validation must be present and not empty only if all of the other specified fields are present.
+The `required_with_all` validation works pretty much the same with Laravel's `required_with_all`. In Laravel documentation, it states: The field under validation must be present and not empty only if all of the other specified fields are present.  
+Let's take a look at our example.
+```php
+<?php
+$_POST = [
+    'field1' => '2018-10-09',
+    'field2' => '2021-10-09',
+    'checkbox1' => 'on',
+    'checkbox2' => 'on',
+];
+
+		
+$this->validator->make($_POST, [
+    'field1' => 'required_with_all:checkbox1,checkbox2',
+    'field2' => 'required_with_all:checkbox1,checkbox2',
+]);
