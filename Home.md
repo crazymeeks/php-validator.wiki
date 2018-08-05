@@ -63,9 +63,14 @@ class SampleClass
 }
 ```
 **Array fields validation**  
-If you have an array of form inputs like `<input type="text" name="email[]">`, you can validate this by just passing the `input name` followed by dot(.) notation.  
+If you have an array of form inputs like `<input type="text" name="email[]">`, you can validate this by just passing the `input name` followed by dot(.*) asterisk notation.  
 ```php
 <?php
 $this->validator->make($_POST, [
     'email.*'   => 'required|email'
 ]);
+```php
+
+This works also on mime types like images, pdf files, etc.  
+
+**Mime type validation**
