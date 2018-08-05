@@ -16,6 +16,49 @@
 `nullable`  
 `required_with_all`  
 `strong_password`  
+
+***
+
 **This library provides an efficient way to validate form inputs just like in Laravel.**
 
-This library is configuration free(no configuration at all). You can use in any framework or CMS like WordPress,etc.
+### How to use?
+1. Install via composer `composer require crazymeeks/php-validator dev-master`  
+2. After downloading, use `Crazymeeks\Validation\Validator` class anywhere in your code:  
+`composer require crazymeeks/php-validator dev-master`
+
+### Example
+```php
+<?php
+
+namespace YourNamespace;
+
+use Crazymeeks\Validation\Validator;
+
+class SampleClass
+{
+     /**
+      * @var \Crazymeeks\Validation\Validator
+      */
+     protected $validator;
+
+     public function __construct()
+     {
+           $this->validator = new Validator;
+     }
+     public function formAction()
+     {
+           if ( isset($_POST['submit']) ) {
+               // Validate data
+               $this->validator->make($_POST, [
+                     'firstname'  => 'required|min:10|max:30',
+                     'email'      => 'required|email',
+               ]);
+
+               // check
+               if ( $this->validator->fails() ) {
+                     echo "Opps!, missing required field.";
+               }
+           }
+     }
+}
+
