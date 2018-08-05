@@ -116,7 +116,23 @@ $this->validator->make($_POST, [
 ```
 **strong_password validation**  
 In order to pass the validation under strong_password, your input must satisfy the following:  
+
 Password must contain atleast:
-<ul>
-<li> one(1) uppercase</li> lowercase, number, special characters and at least 8 characters
-</ul>
+```
+1. one(1) uppercase
+2. one(1) lowercase
+3. one(1) number
+4. one(1) special character
+5. and at least 8 characters
+```
+```php
+<?php
+$_POST = [
+   'password' => '8l(F8394850'
+];
+
+
+$this->validator->make($_POST, [
+    'password' => 'strong_password',
+]);
+```
