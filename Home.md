@@ -73,7 +73,7 @@ $this->validator->make($_POST, [
 
 This works also on mime types like images, pdf files, etc.  
 
-**Image & Mime type validation**  
+**image & mime type validation**  
 ```php
 <?php
 // Mime
@@ -81,7 +81,19 @@ $this->validator->make($_POST, [
     'file'  => 'mimes:jpg, png, bmp'
 ]);
 
-Image
+// Image
 $this->validator->make($_POST, [
     'file'  => 'image'
 ]);
+```
+**confirmed validation**  
+This validation is useful if have input that needs to be confirmed. For example, if the field under validation is `password`, a `password_confirmation` must also exist in your input data.  
+```php
+<?php
+$this->validator->make($_POST, [
+     'password'    =>  'confirmed'
+]);
+```
+
+**required_with_all:foo,bar,... validation**  
+The `required_with_all` validation works pretty much the same with Laravel's `required_with_all`. In Laravel documentation, it states: The field under validation must be present and not empty only if all of the other specified fields are present.
