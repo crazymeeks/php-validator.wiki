@@ -69,8 +69,19 @@ If you have an array of form inputs like `<input type="text" name="email[]">`, y
 $this->validator->make($_POST, [
     'email.*'   => 'required|email'
 ]);
-```php
+```
 
 This works also on mime types like images, pdf files, etc.  
 
-**Mime type validation**
+**Image & Mime type validation**  
+```php
+<?php
+// Mime
+$this->validator->make($_POST, [
+    'file'  => 'mimes:jpg, png, bmp'
+]);
+
+Image
+$this->validator->make($_POST, [
+    'file'  => 'image'
+]);
