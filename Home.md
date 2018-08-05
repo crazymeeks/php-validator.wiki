@@ -61,4 +61,11 @@ class SampleClass
            }
      }
 }
-
+```
+**Array fields validation**  
+If you have an array of form inputs like `<input type="text" name="email[]">`, you can validate this by just passing the `input name` followed by dot(.) notation.  
+```php
+<?php
+$this->validator->make($_POST, [
+    'email.*'   => 'required|email'
+]);
