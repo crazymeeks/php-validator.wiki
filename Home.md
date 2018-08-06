@@ -1,6 +1,6 @@
 ## Welcome to the php-validator wiki!
 
-### Support validations:
+### Supported validations:
 
 `image`  
 `mimes`  
