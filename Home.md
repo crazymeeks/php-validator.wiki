@@ -24,7 +24,7 @@
 ### How to use?
 1. Install via composer `composer require crazymeeks/php-validator dev-master`  
 2. After downloading, use `Crazymeeks\Validation\Validator` class anywhere in your code:  
-`composer require crazymeeks/php-validator dev-master`
+
 
 ### Example
 ```php
