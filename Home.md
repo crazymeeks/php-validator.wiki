@@ -16,6 +16,7 @@
 `nullable`  
 `required_with_all:input1,input2,...`  
 `strong_password`  
+`url`  
 
 ***
 
