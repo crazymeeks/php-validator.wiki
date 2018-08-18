@@ -7,7 +7,6 @@
 `required`  
 `email`  
 `integer`  
-`array`  
 `confirmed`  
 `min:value`  
 `max:value`  
