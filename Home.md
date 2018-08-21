@@ -20,6 +20,9 @@
 ***
 
 **This library provides an efficient way to validate form inputs just like in Laravel.**
+### Requirements
+
+* PHP 7.1 or higher
 
 ### How to use?
 1. Install via composer `composer require crazymeeks/php-validator dev-master`  
